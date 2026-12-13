@@ -1,22 +1,15 @@
 class Solution {
-    int answer = 0;
-    int[] numbers;
-    int target;
-    
-    public int solution(int[] numbers, int target) {
-        this.numbers = numbers;
-        this.target = target;
-        dfs(0, 0);        
-        return answer;
+
+    public int solution(int[] numbers, int target) {     
+        return dfs(numbers, target, 0, 0);
     }
     
-    void dfs(int idx, int sum) {
+    int dfs(int[] numbers, int target,int idx, int sum) {
         if (idx == numbers.length) {
-            if (sum == target) answer++;
-            return;
+            return sum == target ? 1:0;
         }
         
-        dfs(idx + 1, sum + numbers[idx]); //더하는 경우
-        dfs(idx + 1, sum - numbers[idx]); //빼는 경우
+        return dfs(numbers, target, idx + 1,  sum + numbers[idx]) +
+        dfs(numbers, target, idx + 1, sum - numbers[idx]); //빼는 경우
     }
 }
