@@ -9,7 +9,7 @@ class Solution {
         Collections.reverse(answerList);
  
         return answerList.stream()
-            .mapToInt(Integer::intValue)
+            .mapToInt(x -> x)
             .toArray();
     }
 }
